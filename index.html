@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إدخال البيانات</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #222222;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px 15px;
+        }
+
+        /* تنسيق اللوجو فوق */
+        .logo-container {
+            width: 100%;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-top: 10px;
+        }
+
+        .logo-container a {
+            display: inline-block;
+            transition: transform 0.2s ease;
+        }
+
+        .logo-container a:active {
+            transform: scale(0.95);
+        }
+
+        .logo-container img {
+            max-width: 190px;
+            height: auto;
+            display: block;
+            margin: 0 auto;
+            mix-blend-mode: multiply;
+        }
+
+        /* الكارت اللي فيه الفورم */
+        .form-card {
+            background-color: #ffffff;
+            width: 100%;
+            max-width: 450px;
+            padding: 25px 20px;
+            border-radius: 18px;
+            border: 1.5px solid #e0e6ea;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+        }
+
+        .form-card h2 {
+            text-align: center;
+            color: #1b98d1;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 18px;
+        }
+
+        .input-group label {
+            display: block;
+            font-size: 0.95rem;
+            color: #333333;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .input-group input,
+        .input-group textarea {
+            width: 100%;
+            padding: 13px 15px;
+            background-color: #ffffff;
+            border: 1.5px solid #d1dbe0;
+            border-radius: 10px;
+            color: #222222;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .input-group input:focus,
+        .input-group textarea:focus {
+            border-color: #1b98d1;
+            box-shadow: 0 0 8px rgba(27, 152, 209, 0.25);
+        }
+
+        .input-group textarea {
+            resize: vertical;
+            min-height: 110px;
+        }
+
+        /* تنسيق اختيارات المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .product-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 12px;
+            border: 1.5px solid #d1dbe0;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            color: #333333;
+            background-color: #ffffff;
+            transition: border-color 0.2s, background-color 0.2s;
+            user-select: none;
+        }
+
+        .product-option input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1b98d1;
+            cursor: pointer;
+            margin: 0;
+        }
+
+        .product-option:has(input:checked) {
+            border-color: #b3cf3d;
+            background-color: rgba(179, 207, 61, 0.12);
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #1b98d1, #b3cf3d);
+            color: #ffffff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: opacity 0.2s, transform 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:active {
+            transform: scale(0.98);
+            opacity: 0.9;
+        }
+
+        /* رسالة التأكيد */
+        .toast-msg {
+            display: none;
+            margin-top: 15px;
+            padding: 12px;
+            background-color: rgba(179, 207, 61, 0.15);
+            border: 1px solid #b3cf3d;
+            color: #4a5a0d;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        /* تنسيق الفوتر تحت خالص */
+        .dev-footer {
+            margin-top: auto;
+            padding-top: 25px;
+            padding-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            direction: ltr;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #555555;
+        }
+
+        .dev-footer a {
+            display: inline-flex;
+            align-items: center;
+            transition: transform 0.2s ease;
+        }
+
+        .dev-footer a:active {
+            transform: scale(0.95);
+        }
+
+        .dev-footer img {
+            height: 28px;
+            width: auto;
+            display: block;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- اللوجو مع اللينك -->
+    <header class="logo-container">
+        <a href="https://urgenttools.net" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.postimg.cc/RCfVs9N8/logo2.webp" alt="Logo">
+        </a>
+    </header>
+
+    <!-- فورم البيانات -->
+    <main class="form-card">
+        <h2>إدخال البيانات</h2>
+        <form id="dataForm" action="https://api.web3forms.com/submit" method="POST">
+            <input type="hidden" name="access_key" value="e97b5687-ab77-4b64-b3ea-47687acd818f">
+
+            <div class="input-group">
+                <label for="fullName">الاسم بالكامل</label>
+                <input type="text" id="fullName" name="name" placeholder="اكتب اسمك هنا..." required>
+            </div>
+
+            <div class="input-group">
+                <label for="phone">رقم التليفون</label>
+                <input type="tel" id="phone" name="phone" placeholder="مثال: 010xxxxxxxx" required>
+            </div>
+
+            <div class="input-group">
+                <label for="email">البريد الإلكتروني</label>
+                <input type="email" id="email" name="email" placeholder="example@mail.com">
+            </div>
+
+            <!-- خانتين زيادة للتعديل عليهم -->
+            <div class="input-group">
+                <label for="extra1">عنوان العمل</label>
+                <input type="text" id="extra1" name="work_address" placeholder="اكتب هنا...">
+            </div>
+
+            <div class="input-group">
+                <label for="extra2">الشركه</label>
+                <input type="text" id="extra2" name="company" placeholder="اكتب هنا...">
+            </div>
+
+            <!-- اختيارات المنتجات (10 منتجات) -->
+            <div class="input-group">
+                <label>اختر المنتجات المطلوبة</label>
+                <div class="products-grid">
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="انديملات">
+                        <span>انديملات</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="فصوص">
+                        <span>فصوص</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="هلادر">
+                        <span>هلادر</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="مغناطيسات">
+                        <span>مغناطيسات </span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="مناجل">
+                        <span>مناجل</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="ماكينت سن عده">
+                        <span>ماكينت سن عده</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="فرايز">
+                        <span>فرايز</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="مخارط">
+                        <span>مخارط</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="سبارك/واير">
+                 <span>سبارك/واير</span>
+                    </label>
+                    <label class="product-option">
+                        <input type="checkbox" name="products" value="ليزر">
+                        <span>ليزر
+    
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="input-group">
+                <label for="notes">ملاحظات / تفاصيل</label>
+                <textarea id="notes" name="message" placeholder="اكتب التفاصيل اللي عاوزها هنا..."></textarea>
+            </div>
+
+            <button type="submit" class="submit-btn">ارسال</button>
+        </form>
+
+        <div id="successMsg" class="toast-msg">
+            تم تسجيل البيانات بنجاح! ✅
+        </div>
+    </main>
+
+    <!-- الفوتر تحت خالص -->
+    <footer class="dev-footer">
+        <span>DEV By</span>
+        <a href="https://ahmedev.online" target="_blank" rel="noopener noreferrer">
+            <img src="https://i.postimg.cc/ht9Wyvjk/download-(1).png" alt="DEV By">
+        </a>
+    </footer>
+
+    <script>
+        const form = document.getElementById('dataForm');
+        const successMsg = document.getElementById('successMsg');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const formData = new FormData(form);
+            const selectedProducts = Array.from(document.querySelectorAll('input[name="products"]:checked')).map(cb => cb.value);
+            formData.delete('products');
+            formData.append('products', selectedProducts.join(' - '));
+
+            fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            })
+            .then(async (response) => {
+                const json = await response.json();
+                if (response.status == 200) {
+                    successMsg.style.display = 'block';
+                    form.reset();
+                    setTimeout(() => {
+                        successMsg.style.display = 'none';
+                    }, 3500);
+                } else {
+                    alert(json.message || 'حصل خطأ أثناء الإرسال');
+                }
+            })
+            .catch(() => {
+                alert('تأكد من اتصالك بالإنترنت وحاول مرة تانية');
+            });
+        });
+    </script>
+
+<!-- Code injected by live-server -->
+<script>
+	// <![CDATA[  <-- For SVG support
+	if ('WebSocket' in window) {
+		(function () {
+			function refreshCSS() {
+				var sheets = [].slice.call(document.getElementsByTagName("link"));
+				var head = document.getElementsByTagName("head")[0];
+				for (var i = 0; i < sheets.length; ++i) {
+					var elem = sheets[i];
+					var parent = elem.parentElement || head;
+					parent.removeChild(elem);
+					var rel = elem.rel;
+					if (elem.href && typeof rel != "string" || rel.length == 0 || rel.toLowerCase() == "stylesheet") {
+						var url = elem.href.replace(/(&|\?)_cacheOverride=\d+/, '');
+						elem.href = url + (url.indexOf('?') >= 0 ? '&' : '?') + '_cacheOverride=' + (new Date().valueOf());
+					}
+					parent.appendChild(elem);
+				}
+			}
+			var protocol = window.location.protocol === 'http:' ? 'ws://' : 'wss://';
+			var address = protocol + window.location.host + window.location.pathname + '/ws';
+			var socket = new WebSocket(address);
+			socket.onmessage = function (msg) {
+				if (msg.data == 'reload') window.location.reload();
+				else if (msg.data == 'refreshcss') refreshCSS();
+			};
+			if (sessionStorage && !sessionStorage.getItem('IsThisFirstTime_Log_From_LiveServer')) {
+				console.log('Live reload enabled.');
+				sessionStorage.setItem('IsThisFirstTime_Log_From_LiveServer', true);
+			}
+		})();
+	}
+	else {
+		console.error('Upgrade your browser. This Browser is NOT supported WebSocket for Live-Reloading.');
+	}
+	// ]]>
+</script>
+</body>
+</html>
